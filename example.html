@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Cat vs Dog Classifier — Transfer Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="example">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+        <span>transfer<span class="brand-light">lab</span></span>
+      </a>
+      <div class="course-label"><span class="course-dot"></span> VISUAL LEARNING PATH</div>
+      <div class="sidebar-credit">
+        <div class="credit-code"><i class="fa-solid fa-code"></i> 24ADC31-JAVA PROGRAMMING</div>
+        <div class="credit-author"><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</div>
+      </div>
+      <p class="nav-caption">YOUR COURSE</p>
+      <nav class="side-nav" aria-label="Course sections">
+        <a class="nav-link" href="index.html" data-section="home"><span class="nav-icon"><i class="fa-solid fa-house"></i></span> Start here</a>
+        <a class="nav-link" href="why.html" data-section="why"><span class="nav-icon"><i class="fa-solid fa-lightbulb"></i></span> Why transfer?</a>
+        <a class="nav-link" href="explore.html" data-section="explore"><span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span> Explore a model</a>
+        <a class="nav-link" href="models.html" data-section="models"><span class="nav-icon"><i class="fa-solid fa-cubes"></i></span> Meet the models</a>
+        <a class="nav-link active" href="example.html" data-section="example"><span class="nav-icon"><i class="fa-solid fa-paw"></i></span> Cat vs dog</a>
+        <a class="nav-link" href="activities.html" data-section="playground"><span class="nav-icon"><i class="fa-solid fa-flask"></i></span> Learning lab</a>
+        <a class="nav-link" href="quiz.html" data-section="check"><span class="nav-icon"><i class="fa-solid fa-circle-check"></i></span> Quick check</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-top">
+          <span>YOUR PROGRESS</span>
+          <strong id="sidebarPercent">0%</strong>
+        </div>
+        <div class="tiny-progress"><span id="sidebarProgressBar"></span></div>
+        <div class="sidebar-progress-foot">
+          <small id="sidebarProgressText">A little learning goes a long way.</small>
+          <button type="button" class="progress-manage-btn" id="progressMenuBtn" aria-label="View progress summary and reset options">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-crumb">
+          <span>Transfer Lab</span>
+          <b>/</b>
+          <strong>Cat vs dog</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="course-code-pill"><i class="fa-solid fa-book-bookmark"></i> 24ADC31-JAVA PROGRAMMING</span>
+          <span class="lesson-pill"><span></span> CHAPTER 04 / 05</span>
+          <button class="help-button" id="helpButton" aria-label="About this lesson">
+            <i class="fa-solid fa-circle-question"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="page-hero page-hero-green">
+        <div class="page-hero-copy">
+          <div class="eyebrow eyebrow-dark"><i class="fa-solid fa-paw"></i> CHAPTER 04 — PRACTICAL CASE STUDY</div>
+          <h1>End-to-End Workflow: The Cat &amp; Dog Classifier</h1>
+          <p>Follow a real test image as it travels through pixel ingestion, frozen convolutional feature representations, and a custom classification head.</p>
+        </div>
+        <div class="page-hero-art pet-hero-art">
+          <div class="pet-photo-card cat-photo">
+            <img src="assets/cat-photo.jpg" alt="Real cat photo">
+            <small><i class="fa-solid fa-cat"></i> CLASS A: CAT</small>
+          </div>
+          <span class="pet-vs"><i class="fa-solid fa-code-compare"></i></span>
+          <div class="pet-photo-card dog-photo">
+            <img src="assets/dog-photo.jpg" alt="Real dog photo">
+            <small><i class="fa-solid fa-dog"></i> CLASS B: DOG</small>
+          </div>
+          <div class="pet-orbit pet-orbit-one"></div>
+          <div class="pet-orbit pet-orbit-two"></div>
+        </div>
+      </section>
+
+      <section class="page-section section-block compact-top">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">ANIMATED PIPELINE IN ACTION</div>
+            <h2>Watch the Inference Flow</h2>
+            <p>Switch between test animals or replay the flow to watch real convolutional features extract and classify.</p>
+          </div>
+          <span class="section-index">04<span>/05</span></span>
+        </div>
+
+        <div class="transfer-animation" id="transferAnimation">
+          <div class="transfer-animation-head">
+            <div>
+              <span class="micro-label"><i class="fa-solid fa-play"></i> LIVE PIPELINE ANIMATION</span>
+              <strong id="journeyTitle">Data Forward-Pass: Input to Prediction</strong>
+            </div>
+            <div class="pipeline-controls">
+              <button type="button" class="sample-toggle-btn active" id="toggleCatBtn" data-target="cat">
+                <i class="fa-solid fa-cat"></i> Test Cat Sample
+              </button>
+              <button type="button" class="sample-toggle-btn" id="toggleDogBtn" data-target="dog">
+                <i class="fa-solid fa-dog"></i> Test Dog Sample
+              </button>
+              <button type="button" class="replay-button" id="replayAnimation">
+                <i class="fa-solid fa-rotate-right"></i> Replay Flow
+              </button>
+            </div>
+          </div>
+
+          <div class="journey-canvas" role="img" aria-label="Animation shows image traveling through convolutional feature layers to classification head">
+            <div class="journey-rail"></div>
+            <div class="journey-marker marker-one">01</div>
+            <div class="journey-marker marker-two">02</div>
+            <div class="journey-marker marker-three">03</div>
+            <div class="journey-marker marker-four">04</div>
+            
+            <img class="journey-photo" id="journeyPhoto" src="assets/cat-photo.jpg" alt="Moving test photo">
+            
+            <div class="journey-label journey-label-one">
+              <b><i class="fa-solid fa-camera"></i> Raw Image</b>
+              <small>224 &times; 224 Pixels</small>
+            </div>
+            <div class="journey-label journey-label-two">
+              <b><i class="fa-solid fa-network-wired"></i> Feature Extractor</b>
+              <small>Frozen Convolutional Base</small>
+            </div>
+            <div class="journey-label journey-label-three">
+              <b><i class="fa-solid fa-sliders"></i> Classification Head</b>
+              <small>GlobalAvgPool + Dense(2)</small>
+            </div>
+            <div class="journey-label journey-label-four">
+              <b><i class="fa-solid fa-bullseye"></i> Softmax Output</b>
+              <small id="journeyResultShort">Cat: 98.4%</small>
+            </div>
+          </div>
+
+          <div class="journey-stage-thumbs">
+            <div class="journey-mini-card">
+              <img src="assets/cat-photo.jpg" alt="Stage 1 raw pixels" id="jMini1">
+              <span>1. Input Tensor</span>
+              <small>RGB pixel values</small>
+            </div>
+            <div class="journey-mini-card">
+              <img src="assets/feature-edges.jpg" alt="Stage 2 edge activations" id="jMini2">
+              <span>2. Edge Filters</span>
+              <small>Reused ImageNet layer</small>
+            </div>
+            <div class="journey-mini-card">
+              <img src="assets/feature-textures.jpg" alt="Stage 3 texture activations" id="jMini3">
+              <span>3. Texture Parts</span>
+              <small>Ears, fur &amp; eyes</small>
+            </div>
+            <div class="journey-mini-card">
+              <img src="assets/cat-heatmap.jpg" alt="Stage 4 Grad-CAM saliency" id="jMini4">
+              <span>4. Focus &amp; Score</span>
+              <small id="jMini4Label">Cat attention map</small>
+            </div>
+          </div>
+
+          <div class="animation-result" id="animationResultBox">
+            <img src="assets/cat-photo.jpg" alt="Output target image" id="journeyThumb" class="result-thumb-img">
+            <div class="result-text-area">
+              <span class="micro-label"><i class="fa-solid fa-check"></i> MODEL CONFIDENCE</span>
+              <strong id="journeyPredictedLabel"><i class="fa-solid fa-cat"></i> CAT <small>98.4%</small></strong>
+            </div>
+            <div class="result-meter">
+              <span id="journeyMeterBar" style="width: 98.4%;"></span>
+            </div>
+          </div>
+          <p class="animation-caption">
+            <span class="animation-live-dot"></span>
+            Real visual data flow showing raw pixels, edge filters, texture maps, and class attention heatmaps.
+          </p>
+        </div>
+
+        <!-- 4-Step Interactive Story Card -->
+        <div class="story-card">
+          <div class="story-top">
+            <div>
+              <span class="micro-label"><i class="fa-solid fa-list-ol"></i> STEP-BY-STEP RECIPE</span>
+              <h3>How to Train a Transfer Learning Model (Click any step)</h3>
+            </div>
+            <span class="story-chip"><span></span> 4 ESSENTIAL STEPS</span>
+          </div>
+
+          <div class="story-steps" id="storySteps">
+            <article class="story-step active" data-story-step="0" tabindex="0" role="button">
+              <span class="story-number">01</span>
+              <div class="story-icon-badge badge-source"><i class="fa-solid fa-database"></i></div>
+              <span class="story-title">Source Pre-training</span>
+              <p>A deep backbone network (like MobileNet or ResNet) was trained on 1.4 million images from ImageNet, learning universal visual geometry.</p>
+            </article>
+
+            <div class="story-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+            <article class="story-step" data-story-step="1" tabindex="0" role="button">
+              <span class="story-number">02</span>
+              <div class="story-icon-badge badge-freeze"><i class="fa-solid fa-lock"></i></div>
+              <span class="story-title">Freeze the Backbone</span>
+              <p>Lock all feature extraction layers so their trained weights are protected and do not update during initial target training.</p>
+            </article>
+
+            <div class="story-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+            <article class="story-step" data-story-step="2" tabindex="0" role="button">
+              <span class="story-number">03</span>
+              <div class="story-icon-badge badge-head"><i class="fa-solid fa-tags"></i></div>
+              <span class="story-title">Attach New Head</span>
+              <p>Add a Global Average Pooling layer followed by a Dense layer with 2 units and a Softmax activation for Cat and Dog classes.</p>
+            </article>
+
+            <div class="story-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+            <article class="story-step" data-story-step="3" tabindex="0" role="button">
+              <span class="story-number">04</span>
+              <div class="story-icon-badge badge-evaluate"><i class="fa-solid fa-vial-circle-check"></i></div>
+              <span class="story-title">Train &amp; Evaluate</span>
+              <p>Train only the head with your labeled cat and dog photos, then evaluate generalization on completely unseen test images.</p>
+            </article>
+          </div>
+
+          <div class="story-bottom">
+            <div>
+              <span class="story-progress-label" id="storyProgressLabel">Step 1 of 4</span>
+              <div class="story-progress"><span id="storyProgressBar"></span></div>
+            </div>
+            <button class="button button-purple" id="storyNext">Next step <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="lesson-example-strip">
+          <span class="example-strip-icon"><i class="fa-solid fa-flask-vial"></i></span>
+          <div>
+            <strong>Validation Rule: Never Test on Training Data</strong>
+            <p>Students must always partition their dataset into <strong>Train (70%)</strong>, <strong>Validation (15%)</strong>, and <strong>Test (15%)</strong> splits. If a model evaluates on images it already saw during training, the accuracy score is invalid and deceptive!</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a class="chapter-prev" href="models.html"><i class="fa-solid fa-arrow-left"></i> Meet the models</a>
+        <a class="button button-purple" href="activities.html">Next: learning lab <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <footer class="footer">
+        <span><span class="footer-mark"><i class="fa-solid fa-brain"></i></span> transferlab</span>
+        <span class="footer-credits">
+          <strong><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</strong>
+          <span>&middot;</span>
+          <span><i class="fa-solid fa-code"></i> COURSE CODE: 24ADC31-JAVA PROGRAMMING</span>
+        </span>
+        <a href="index.html">Course home <i class="fa-solid fa-arrow-up"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

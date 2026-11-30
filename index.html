@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="An interactive visual lesson about transfer learning, neural network layers, and image classification for students.">
+  <title>Transfer Lab — Interactive Transfer Learning Course</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Transfer Lab home">
+        <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+        <span>transfer<span class="brand-light">lab</span></span>
+      </a>
+      <div class="course-label"><span class="course-dot"></span> VISUAL LEARNING PATH</div>
+      <div class="sidebar-credit">
+        <div class="credit-code"><i class="fa-solid fa-code"></i> 24ADC31-JAVA PROGRAMMING</div>
+        <div class="credit-author"><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</div>
+      </div>
+      <p class="nav-caption">YOUR COURSE</p>
+      <nav class="side-nav" aria-label="Course sections">
+        <a class="nav-link active" href="index.html" data-section="home"><span class="nav-icon"><i class="fa-solid fa-house"></i></span> Start here</a>
+        <a class="nav-link" href="why.html" data-section="why"><span class="nav-icon"><i class="fa-solid fa-lightbulb"></i></span> Why transfer?</a>
+        <a class="nav-link" href="explore.html" data-section="explore"><span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span> Explore a model</a>
+        <a class="nav-link" href="models.html" data-section="models"><span class="nav-icon"><i class="fa-solid fa-cubes"></i></span> Meet the models</a>
+        <a class="nav-link" href="example.html" data-section="example"><span class="nav-icon"><i class="fa-solid fa-paw"></i></span> Cat vs dog</a>
+        <a class="nav-link" href="activities.html" data-section="playground"><span class="nav-icon"><i class="fa-solid fa-flask"></i></span> Learning lab</a>
+        <a class="nav-link" href="quiz.html" data-section="check"><span class="nav-icon"><i class="fa-solid fa-circle-check"></i></span> Quick check</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-top">
+          <span>YOUR PROGRESS</span>
+          <strong id="sidebarPercent">0%</strong>
+        </div>
+        <div class="tiny-progress"><span id="sidebarProgressBar"></span></div>
+        <div class="sidebar-progress-foot">
+          <small id="sidebarProgressText">A little learning goes a long way.</small>
+          <button type="button" class="progress-manage-btn" id="progressMenuBtn" aria-label="View progress summary and reset options">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-crumb">
+          <span>My learning path</span>
+          <b>/</b>
+          <strong>Transfer Learning Visualizer</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="course-code-pill"><i class="fa-solid fa-book-bookmark"></i> 24ADC31-JAVA PROGRAMMING</span>
+          <span class="lesson-pill"><span></span> STUDENT VISUAL COURSE</span>
+          <button class="help-button" id="helpButton" aria-label="About this lesson">
+            <i class="fa-solid fa-circle-question"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="page-section hero-section" id="home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> HANDS-ON AI LEARNING</div>
+            <h1>Teach an old model<br><span>a new trick.</span></h1>
+            <p>Discover how modern deep learning models reuse existing visual patterns to learn new tasks rapidly — using real cat and dog image classification.</p>
+            <div class="hero-actions">
+              <a class="button button-light" href="why.html">Start the lesson <i class="fa-solid fa-arrow-trend-up"></i></a>
+              <a class="hero-text-link" href="activities.html"><span class="play-circle"><i class="fa-solid fa-play"></i></span> Jump into the lab</a>
+            </div>
+            <div class="hero-meta">
+              <span><i class="fa-solid fa-seedling"></i> Beginner friendly</span>
+              <span><i class="fa-solid fa-clock"></i> 15 minutes</span>
+              <span><i class="fa-solid fa-laptop-code"></i> Interactive visualizer</span>
+            </div>
+            <div class="hero-credit-strip">
+              <span><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</span>
+              <span><i class="fa-solid fa-book-bookmark"></i> COURSE CODE: 24ADC31-JAVA PROGRAMMING</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Interactive animated neural network classifying real cat and dog photos">
+            <div class="visual-orbit orbit-a"></div>
+            <div class="visual-orbit orbit-b"></div>
+            <div class="hero-spark spark-one"><i class="fa-solid fa-bolt"></i></div>
+            <div class="hero-spark spark-two"><i class="fa-solid fa-star"></i></div>
+
+            <div class="hero-image-chip chip-cat">
+              <img src="assets/cat-photo.jpg" alt="Real input sample photo" class="chip-image" id="heroInputImg"/>
+              <small><i class="fa-solid fa-camera"></i> INPUT</small>
+            </div>
+
+            <div class="hero-network-card">
+              <div class="network-card-head">
+                <div class="hero-switch-group" role="group" aria-label="Switch hero test image">
+                  <button type="button" class="hero-switch-btn active" data-hero-sample="cat">
+                    <i class="fa-solid fa-cat"></i> Cat
+                  </button>
+                  <button type="button" class="hero-switch-btn" data-hero-sample="dog">
+                    <i class="fa-solid fa-dog"></i> Dog
+                  </button>
+                </div>
+                <span class="live-indicator"><i class="fa-solid fa-circle"></i> LIVE FLOW</span>
+              </div>
+              <div class="network-visual" aria-hidden="true">
+                <div class="network-column"><i></i><i></i><i></i><i></i></div>
+                <div class="network-column mid-column"><i></i><i></i><i></i><i></i></div>
+                <div class="network-column"><i></i><i></i><i></i><i></i></div>
+                <div class="network-column output-column">
+                  <i id="heroOutCat" class="active-output-node"></i>
+                  <i id="heroOutDog"></i>
+                </div>
+                <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="flow-line" d="M20 17L105 17M20 17L105 46M20 17L105 75M20 17L105 103M20 46L105 17M20 46L105 46M20 46L105 75M20 46L105 103M20 75L105 17M20 75L105 46M20 75L105 75M20 75L105 103M20 103L105 17M20 103L105 46M20 103L105 75M20 103L105 103M115 17L200 17M115 17L200 46M115 17L200 75M115 17L200 103M115 46L200 17M115 46L200 46M115 46L200 75M115 46L200 103M115 75L200 17M115 75L200 46M115 75L200 75M115 75L200 103M115 103L200 17M115 103L200 46M115 103L200 75M115 103L200 103M210 17L285 36M210 46L285 36M210 75L285 74M210 103L285 74"/>
+                  <path class="active-pulse-line" d="M20 17L105 46L200 17L285 36M20 75L105 17L200 75L285 36M20 103L105 75L200 46L285 74"/>
+                </svg>
+              </div>
+              <div class="network-card-foot">
+                <div>
+                  <strong>Learned Weights Reused</strong>
+                  <small><i class="fa-solid fa-lock"></i> Frozen Feature Extractor</small>
+                </div>
+                <span class="transfer-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="prediction-chip" id="heroPredictionChip">
+                  <i class="fa-solid fa-cat"></i> <b>CAT 98.4%</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-note note-top"><i class="fa-solid fa-brain"></i> Backbone knows edges &amp; shapes</div>
+            <div class="float-note note-bottom"><i class="fa-solid fa-bolt"></i> New Head classifies Cat vs Dog</div>
+          </div>
+          <div class="hero-decoration decoration-one"></div>
+          <div class="hero-decoration decoration-two"></div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="quick-stat">
+            <span class="quick-stat-icon violet-icon"><i class="fa-solid fa-book-open"></i></span>
+            <div><strong>5</strong><small>guided modules</small></div>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-icon blue-icon"><i class="fa-solid fa-diagram-project"></i></span>
+            <div><strong>3</strong><small>interactive labs</small></div>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-icon peach-icon"><i class="fa-solid fa-bolt"></i></span>
+            <div><strong>10x</strong><small>faster training</small></div>
+          </div>
+          <div class="quick-stat stat-note">
+            <span class="tiny-spark"><i class="fa-solid fa-award"></i></span>
+            <div><strong>Transfer Learning</strong><small>Stand on the shoulders of giants.</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section section-block home-path-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">CURRICULUM ROADMAP</div>
+            <h2>Master Transfer Learning Step by Step</h2>
+            <p>Hands-on visual intuition designed for students to understand how deep learning systems adapt.</p>
+          </div>
+        </div>
+
+        <div class="learning-path-grid">
+          <a class="path-card path-card-purple" href="why.html" data-chapter-card="why">
+            <div class="path-card-media">
+              <img src="assets/supercomputer.jpg" alt="Compute cluster" class="path-thumb">
+              <span class="path-number">01</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-lightbulb"></i> THE BIG IDEA</span>
+              <strong>Why Transfer Learning?</strong>
+              <small>Compare training from scratch vs fine-tuning pre-trained weights.</small>
+              <span class="path-arrow">Start module <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="path-card path-card-blue" href="explore.html" data-chapter-card="explore">
+            <div class="path-card-media">
+              <img src="assets/feature-edges.jpg" alt="CNN Sobel edge feature layer" class="path-thumb">
+              <span class="path-number">02</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-layer-group"></i> PEEK INSIDE</span>
+              <strong>Explore Model Layers</strong>
+              <small>Follow how raw pixels become edges, textures, and object parts.</small>
+              <span class="path-arrow">Explore layers <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="path-card path-card-peach" href="models.html" data-chapter-card="models">
+            <div class="path-card-media">
+              <img src="assets/mobile-ai.jpg" alt="Mobile AI hardware" class="path-thumb">
+              <span class="path-number">03</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-cubes"></i> ARCHITECTURES</span>
+              <strong>Meet the Models</strong>
+              <small>Compare MobileNetV2, ResNet50, and VGG16 with real benchmarks.</small>
+              <span class="path-arrow">Compare models <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="path-card path-card-green" href="example.html" data-chapter-card="example">
+            <div class="path-card-media">
+              <img src="assets/cat-photo.jpg" alt="Real cat classification example" class="path-thumb">
+              <span class="path-number">04</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-paw"></i> PRACTICAL LAB</span>
+              <strong>Cat vs Dog Classifier</strong>
+              <small>Trace a real photo across the inference pipeline with live animations.</small>
+              <span class="path-arrow">Trace pipeline <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="path-card path-card-yellow" href="activities.html" data-chapter-card="playground">
+            <div class="path-card-media">
+              <img src="assets/dog-photo.jpg" alt="Interactive student activities" class="path-thumb">
+              <span class="path-number">05</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-flask"></i> INTERACTIVE LAB</span>
+              <strong>Interactive Learning Lab</strong>
+              <small>Explore network layers, assemble the ML pipeline, and take the concept quiz.</small>
+              <span class="path-arrow">Open lab <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="path-card path-card-lavender" href="quiz.html" data-chapter-card="check">
+            <div class="path-card-media">
+              <img src="assets/student-learning.jpg" alt="Quiz and review" class="path-thumb">
+              <span class="path-number">06</span>
+            </div>
+            <div class="path-card-content">
+              <span class="path-kicker"><i class="fa-solid fa-circle-check"></i> KNOWLEDGE CHECK</span>
+              <strong>Test Your Understanding</strong>
+              <small>5 questions with detailed explanations to solidify your knowledge.</small>
+              <span class="path-arrow">Take quiz <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="finish-card home-finish">
+        <div class="finish-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <span class="micro-label">CORE MACHINE LEARNING PRINCIPLE</span>
+          <h2>Never train from scratch when pre-trained weights exist.</h2>
+          <p>Transfer learning saves thousands of dollars in GPU computing, weeks of training time, and needs 90% less labeled training data to achieve state-of-the-art accuracy.</p>
+        </div>
+        <a class="button button-purple" href="why.html">Begin Module 1 <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+
+      <footer class="footer">
+        <span><span class="footer-mark"><i class="fa-solid fa-brain"></i></span> transferlab</span>
+        <span class="footer-credits">
+          <strong><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</strong>
+          <span>&middot;</span>
+          <span><i class="fa-solid fa-code"></i> COURSE CODE: 24ADC31-JAVA PROGRAMMING</span>
+        </span>
+        <a href="index.html">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

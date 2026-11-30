@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Learning Lab — Transfer Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="playground">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+        <span>transfer<span class="brand-light">lab</span></span>
+      </a>
+      <div class="course-label"><span class="course-dot"></span> VISUAL LEARNING PATH</div>
+      <div class="sidebar-credit">
+        <div class="credit-code"><i class="fa-solid fa-code"></i> 24ADC31-JAVA PROGRAMMING</div>
+        <div class="credit-author"><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</div>
+      </div>
+      <p class="nav-caption">YOUR COURSE</p>
+      <nav class="side-nav" aria-label="Course sections">
+        <a class="nav-link" href="index.html" data-section="home"><span class="nav-icon"><i class="fa-solid fa-house"></i></span> Start here</a>
+        <a class="nav-link" href="why.html" data-section="why"><span class="nav-icon"><i class="fa-solid fa-lightbulb"></i></span> Why transfer?</a>
+        <a class="nav-link" href="explore.html" data-section="explore"><span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span> Explore a model</a>
+        <a class="nav-link" href="models.html" data-section="models"><span class="nav-icon"><i class="fa-solid fa-cubes"></i></span> Meet the models</a>
+        <a class="nav-link" href="example.html" data-section="example"><span class="nav-icon"><i class="fa-solid fa-paw"></i></span> Cat vs dog</a>
+        <a class="nav-link active" href="activities.html" data-section="playground"><span class="nav-icon"><i class="fa-solid fa-flask"></i></span> Learning lab</a>
+        <a class="nav-link" href="quiz.html" data-section="check"><span class="nav-icon"><i class="fa-solid fa-circle-check"></i></span> Quick check</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-top">
+          <span>YOUR PROGRESS</span>
+          <strong id="sidebarPercent">0%</strong>
+        </div>
+        <div class="tiny-progress"><span id="sidebarProgressBar"></span></div>
+        <div class="sidebar-progress-foot">
+          <small id="sidebarProgressText">A little learning goes a long way.</small>
+          <button type="button" class="progress-manage-btn" id="progressMenuBtn" aria-label="View progress summary and reset options">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-crumb">
+          <span>Transfer Lab</span>
+          <b>/</b>
+          <strong>Learning lab</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="course-code-pill"><i class="fa-solid fa-book-bookmark"></i> 24ADC31-JAVA PROGRAMMING</span>
+          <span class="lesson-pill"><span></span> CHAPTER 05 / 05</span>
+          <button class="help-button" id="helpButton" aria-label="About this lesson">
+            <i class="fa-solid fa-circle-question"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="page-hero page-hero-yellow">
+        <div class="page-hero-copy">
+          <div class="eyebrow eyebrow-dark"><i class="fa-solid fa-flask"></i> CHAPTER 05 — HANDS-ON WORKBENCH</div>
+          <h1>Interactive Learning Lab</h1>
+          <p>Put your knowledge into practice. Inspect neural network layers, assemble the machine learning pipeline, and test your understanding.</p>
+        </div>
+        <div class="page-hero-art lab-hero-art">
+          <div class="lab-orbit"></div>
+          <div class="lab-center"><i class="fa-solid fa-flask-vial"></i></div>
+          <span class="lab-orbit-item lab-item-a"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="lab-orbit-item lab-item-b"><i class="fa-solid fa-arrow-down-up-across-line"></i></span>
+          <span class="lab-orbit-item lab-item-c"><i class="fa-solid fa-sliders"></i></span>
+          <span class="lab-orbit-item lab-item-d"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+      </section>
+
+      <section class="page-section section-block compact-top">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">CHOOSE AN INTERACTIVE ACTIVITY</div>
+            <h2>Practical Exercises for Students</h2>
+            <p>Each module provides immediate tactile feedback and unlocks completion badges as you learn.</p>
+          </div>
+          <span class="section-index">LAB<span> / 03</span></span>
+        </div>
+
+        <div class="activity-grid">
+          <!-- Activity 1 -->
+          <article class="activity-card activity-network" data-activity-name="Neural network explorer">
+            <div class="activity-art-wrap">
+              <img src="assets/feature-edges.jpg" alt="CNN Sobel edge feature map" class="activity-real-thumb">
+              <span class="activity-badge-overlay"><i class="fa-solid fa-layer-group"></i> Visualizer</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-type">01 &middot; EXPLORE</span>
+              <h3>Neural Network Layer Inspector</h3>
+              <p>Step through early, middle, and deep feature layers to see how raw pixels become semantics.</p>
+              <a class="activity-link" href="explore.html">Open layer explorer <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Activity 2 -->
+          <article class="activity-card activity-pipeline" data-activity-name="Build the pipeline">
+            <div class="activity-art-wrap">
+              <img src="assets/ai-vision.jpg" alt="Pipeline engineering code" class="activity-real-thumb">
+              <span class="activity-badge-overlay"><i class="fa-solid fa-arrow-down-1-9"></i> Drag &amp; Drop</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-type">02 &middot; REORDER</span>
+              <h3>Build the Machine Learning Pipeline</h3>
+              <p>Drag the 5 core transfer learning stages into the correct engineering order.</p>
+              <button class="activity-link" data-open="pipeline">Start arranging <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+
+          <!-- Activity 3 -->
+          <article class="activity-card activity-quiz" data-activity-name="Knowledge quiz">
+            <div class="activity-art-wrap">
+              <img src="assets/cat-photo.jpg" alt="Student knowledge test" class="activity-real-thumb">
+              <span class="activity-badge-overlay"><i class="fa-solid fa-circle-check"></i> 5 Questions</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-type">03 &middot; KNOWLEDGE CHECK</span>
+              <h3>Interactive Concept Quiz</h3>
+              <p>Test your knowledge with immediate answer rationales and score benchmarking.</p>
+              <a class="activity-link" href="quiz.html">Take the quiz <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="activity-bottom-note">
+          <span class="bottom-note-icon"><i class="fa-solid fa-lightbulb"></i></span>
+          <p>Need a quick conceptual refresher before practicing? <a href="why.html">Review why transfer learning works</a> or <a href="example.html">follow the Cat vs Dog inference walkthrough</a>.</p>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a class="chapter-prev" href="example.html"><i class="fa-solid fa-arrow-left"></i> Cat vs dog</a>
+        <a class="button button-purple" href="quiz.html">Next: quick check <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <footer class="footer">
+        <span><span class="footer-mark"><i class="fa-solid fa-brain"></i></span> transferlab</span>
+        <span class="footer-credits">
+          <strong><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</strong>
+          <span>&middot;</span>
+          <span><i class="fa-solid fa-code"></i> COURSE CODE: 24ADC31-JAVA PROGRAMMING</span>
+        </span>
+        <a href="index.html">Course home <i class="fa-solid fa-arrow-up"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

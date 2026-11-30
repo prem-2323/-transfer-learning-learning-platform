@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Why Transfer Learning? — Transfer Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="why">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+        <span>transfer<span class="brand-light">lab</span></span>
+      </a>
+      <div class="course-label"><span class="course-dot"></span> VISUAL LEARNING PATH</div>
+      <div class="sidebar-credit">
+        <div class="credit-code"><i class="fa-solid fa-code"></i> 24ADC31-JAVA PROGRAMMING</div>
+        <div class="credit-author"><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</div>
+      </div>
+      <p class="nav-caption">YOUR COURSE</p>
+      <nav class="side-nav" aria-label="Course sections">
+        <a class="nav-link" href="index.html" data-section="home"><span class="nav-icon"><i class="fa-solid fa-house"></i></span> Start here</a>
+        <a class="nav-link active" href="why.html" data-section="why"><span class="nav-icon"><i class="fa-solid fa-lightbulb"></i></span> Why transfer?</a>
+        <a class="nav-link" href="explore.html" data-section="explore"><span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span> Explore a model</a>
+        <a class="nav-link" href="models.html" data-section="models"><span class="nav-icon"><i class="fa-solid fa-cubes"></i></span> Meet the models</a>
+        <a class="nav-link" href="example.html" data-section="example"><span class="nav-icon"><i class="fa-solid fa-paw"></i></span> Cat vs dog</a>
+        <a class="nav-link" href="activities.html" data-section="playground"><span class="nav-icon"><i class="fa-solid fa-flask"></i></span> Learning lab</a>
+        <a class="nav-link" href="quiz.html" data-section="check"><span class="nav-icon"><i class="fa-solid fa-circle-check"></i></span> Quick check</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-top">
+          <span>YOUR PROGRESS</span>
+          <strong id="sidebarPercent">0%</strong>
+        </div>
+        <div class="tiny-progress"><span id="sidebarProgressBar"></span></div>
+        <div class="sidebar-progress-foot">
+          <small id="sidebarProgressText">A little learning goes a long way.</small>
+          <button type="button" class="progress-manage-btn" id="progressMenuBtn" aria-label="View progress summary and reset options">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-crumb">
+          <span>Transfer Lab</span>
+          <b>/</b>
+          <strong>Why transfer?</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="course-code-pill"><i class="fa-solid fa-book-bookmark"></i> 24ADC31-JAVA PROGRAMMING</span>
+          <span class="lesson-pill"><span></span> CHAPTER 01 / 05</span>
+          <button class="help-button" id="helpButton" aria-label="About this lesson">
+            <i class="fa-solid fa-circle-question"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="page-hero page-hero-purple">
+        <div class="page-hero-copy">
+          <div class="eyebrow eyebrow-dark"><i class="fa-solid fa-graduation-cap"></i> CHAPTER 01 — CORE FOUNDATIONS</div>
+          <h1>Why start from zero when you can reuse?</h1>
+          <p>Imagine teaching someone to recognize dog breeds after they already understand fur, eyes, snouts, and textures. That is the power of transfer learning.</p>
+        </div>
+        <div class="page-hero-art compare-hero-art">
+          <div class="hero-orbit-card-real">
+            <img src="assets/gpu-chip.jpg" alt="Pre-trained weights" class="orbit-real-img">
+            <span class="hero-orbit-label"><i class="fa-solid fa-database"></i> 1.4M IMAGENET PATTERNS</span>
+          </div>
+          <span class="hero-orbit-arrow"><i class="fa-solid fa-arrow-right-long"></i></span>
+          <div class="hero-orbit-card-real">
+            <img src="assets/cat-photo.jpg" alt="Cat vs Dog target task" class="orbit-real-img">
+            <span class="hero-target-label"><i class="fa-solid fa-bullseye"></i> CAT VS DOG (NEW TASK)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section section-block compact-top">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">DIRECT COMPARISON</div>
+            <h2>Train From Scratch vs. Transfer Learning</h2>
+            <p>See why machine learning engineers and researchers rarely train vision networks from scratch.</p>
+          </div>
+          <span class="section-index">01<span>/05</span></span>
+        </div>
+
+        <div class="comparison-grid">
+          <!-- Scratch Card -->
+          <article class="compare-card scratch-card">
+            <div class="compare-card-image-wrap">
+              <img src="assets/supercomputer.jpg" alt="Supercomputer training from scratch" class="compare-real-photo">
+              <span class="compare-badge-corner"><i class="fa-solid fa-triangle-exclamation"></i> Heavy Compute</span>
+            </div>
+            <div class="compare-top">
+              <span class="compare-number"><i class="fa-solid fa-clock-rotate-left"></i></span>
+              <div>
+                <span class="micro-label">THE EXPENSIVE ROUTE</span>
+                <h3>Train From Scratch</h3>
+              </div>
+              <span class="time-tag">Weeks of GPU</span>
+            </div>
+            <p>Weights start from random noise. The model must learn what lines, edges, and colors are before understanding objects.</p>
+            
+            <div class="metrics-list">
+              <div class="metric-item">
+                <span><i class="fa-solid fa-images"></i> Dataset Required:</span>
+                <strong>100,000+ Labeled Photos</strong>
+              </div>
+              <div class="metric-item">
+                <span><i class="fa-solid fa-microchip"></i> Compute:</span>
+                <strong>Multiple High-End GPUs</strong>
+              </div>
+              <div class="metric-item">
+                <span><i class="fa-solid fa-triangle-exclamation"></i> Risk:</span>
+                <strong>Overfitting on small data</strong>
+              </div>
+            </div>
+
+            <div class="compare-foot">
+              <span class="foot-icon"><i class="fa-solid fa-arrow-trend-up"></i></span> Starts at 50% accuracy (pure guessing)
+            </div>
+          </article>
+
+          <!-- Transfer Learning Card -->
+          <article class="compare-card transfer-card">
+            <div class="compare-card-image-wrap">
+              <img src="assets/gpu-chip.jpg" alt="Transfer learning with pre-trained weights" class="compare-real-photo">
+              <span class="compare-badge-corner badge-success"><i class="fa-solid fa-bolt"></i> 10x Faster</span>
+            </div>
+            <div class="compare-top">
+              <span class="compare-number"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <div>
+                <span class="micro-label">THE INDUSTRY STANDARD</span>
+                <h3>Transfer Learning</h3>
+              </div>
+              <span class="time-tag time-tag-purple">Instant Feature Knowledge</span>
+            </div>
+            <p>Start with a model pre-trained on millions of images. Keep the learned feature layers and train only the new classification head.</p>
+
+            <div class="metrics-list">
+              <div class="metric-item">
+                <span><i class="fa-solid fa-images"></i> Dataset Required:</span>
+                <strong>Only 50 - 200 Photos</strong>
+              </div>
+              <div class="metric-item">
+                <span><i class="fa-solid fa-microchip"></i> Compute:</span>
+                <strong>Minutes on a laptop or free Colab</strong>
+              </div>
+              <div class="metric-item">
+                <span><i class="fa-solid fa-circle-check"></i> Advantage:</span>
+                <strong>Robust general visual features</strong>
+              </div>
+            </div>
+
+            <div class="compare-foot">
+              <span class="foot-icon purple-foot"><i class="fa-solid fa-bolt"></i></span> Starts at ~88% accuracy on Epoch 1!
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Student Learning Simulator with Animated SVG Curve -->
+        <div class="simulator-card">
+          <div class="simulator-header">
+            <div>
+              <span class="micro-label"><i class="fa-solid fa-chart-line"></i> INTERACTIVE TRAINING SIMULATOR</span>
+              <h3>Watch Accuracy Converge: Epoch by Epoch</h3>
+              <p>Click <strong>Simulate Training</strong> or drag the slider to compare validation accuracy curves across 20 epochs.</p>
+            </div>
+            <div class="sim-controls-right">
+              <button type="button" class="sim-play-btn" id="simPlayBtn">
+                <i class="fa-solid fa-play"></i> Simulate Training
+              </button>
+              <div class="slider-control-group">
+                <label for="epochSlider">Epoch: <strong id="epochVal">5</strong> / 20</label>
+                <input type="range" id="epochSlider" min="1" max="20" value="5" step="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="curve-chart-wrap">
+            <div class="curve-chart-legend">
+              <span><i class="fa-solid fa-chart-area"></i> Validation Accuracy Curve (50% to 100%)</span>
+              <div class="legend-items">
+                <span><i class="dot-transfer"></i> Transfer Learning</span>
+                <span><i class="dot-scratch"></i> From Scratch</span>
+              </div>
+            </div>
+            <svg class="curve-svg" viewBox="0 0 600 150" aria-label="Learning curve comparison chart">
+              <!-- Grid Lines -->
+              <line class="curve-grid-line" x1="40" y1="20" x2="585" y2="20" />
+              <line class="curve-grid-line" x1="40" y1="55" x2="585" y2="55" />
+              <line class="curve-grid-line" x1="40" y1="90" x2="585" y2="90" />
+              <line class="curve-grid-line" x1="40" y1="125" x2="585" y2="125" />
+              <!-- Y-axis labels -->
+              <text class="curve-axis-label" x="6" y="23">100%</text>
+              <text class="curve-axis-label" x="12" y="58">85%</text>
+              <text class="curve-axis-label" x="12" y="93">70%</text>
+              <text class="curve-axis-label" x="12" y="128">50%</text>
+              <!-- X-axis labels -->
+              <text class="curve-axis-label" x="40" y="144">Epoch 1</text>
+              <text class="curve-axis-label" x="290" y="144">Epoch 10</text>
+              <text class="curve-axis-label" x="545" y="144">Epoch 20</text>
+              <!-- Curves (computed & set in script.js) -->
+              <path id="scratchCurvePath" class="curve-path-scratch" d="" />
+              <path id="transferCurvePath" class="curve-path-transfer" d="" />
+              <line id="epochGuideLine" class="curve-guide-line" x1="150" y1="14" x2="150" y2="128" />
+              <circle id="scratchDot" class="curve-dot" cx="150" cy="100" r="5.5" fill="#d9695e" stroke="#fff" stroke-width="2" />
+              <circle id="transferDot" class="curve-dot" cx="150" cy="28" r="6" fill="#38a57e" stroke="#fff" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div class="simulator-body">
+            <div class="sim-metric-box sim-scratch">
+              <div class="sim-metric-title"><i class="fa-solid fa-xmark"></i> Training From Scratch</div>
+              <div class="sim-stat">
+                <span>Accuracy:</span>
+                <strong id="scratchAcc">59.2%</strong>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-scratch" id="scratchBar" style="width: 59.2%;"></div>
+              </div>
+              <small id="scratchNote">Still struggling to detect basic fur textures and edges.</small>
+            </div>
+
+            <div class="sim-metric-box sim-transfer">
+              <div class="sim-metric-title"><i class="fa-solid fa-check"></i> Transfer Learning (Pre-trained)</div>
+              <div class="sim-stat">
+                <span>Accuracy:</span>
+                <strong id="transferAcc">97.6%</strong>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-transfer" id="transferBar" style="width: 97.6%;"></div>
+              </div>
+              <small id="transferNote">Pre-trained edge and shape filters reused immediately!</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="key-idea">
+          <span class="idea-icon"><i class="fa-solid fa-lightbulb"></i></span>
+          <p><strong>The Core Student Insight:</strong> Visual features like edges, curves, color gradients, and textures are universal across virtually all images. Reusing them eliminates the hardest part of computer vision training.</p>
+          <a href="explore.html">Peek inside the layers <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Real Analogy with Dual Real Photos -->
+        <div class="analogy-card">
+          <div class="analogy-transfer-visual">
+            <div class="analogy-photo-box">
+              <img src="assets/bicycle-analogy.jpg" alt="Real bicycle photo" class="analogy-real-photo">
+              <span class="analogy-photo-tag"><i class="fa-solid fa-bicycle"></i> SOURCE: BICYCLE</span>
+            </div>
+            <span class="analogy-bridge-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            <div class="analogy-photo-box">
+              <img src="assets/scooter-analogy.jpg" alt="Real motorcycle photo" class="analogy-real-photo">
+              <span class="analogy-photo-tag"><i class="fa-solid fa-motorcycle"></i> TARGET: MOTORCYCLE</span>
+            </div>
+          </div>
+          <div class="analogy-text-col">
+            <div class="micro-label"><i class="fa-solid fa-arrows-turn-to-dots"></i> INTUITIVE REAL-WORLD ANALOGY</div>
+            <h3>Learning to Ride a Motorcycle After Mastering a Bicycle</h3>
+            <p>If you already know how to ride a bicycle, you do not start from zero when learning a motorcycle. Your brain already mastered <em>balance, steering physics, road scanning, and turning</em>. You only need to learn throttle and clutch control.</p>
+            <p>Transfer learning works the exact same way: the convolutional backbone already knows <em>how to see edges, textures, and shapes</em>. It only needs to learn your new output labels!</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="chapter-nav">
+        <a class="chapter-prev" href="index.html"><i class="fa-solid fa-arrow-left"></i> Course home</a>
+        <a class="button button-purple" href="explore.html">Next: explore a model <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <footer class="footer">
+        <span><span class="footer-mark"><i class="fa-solid fa-brain"></i></span> transferlab</span>
+        <span class="footer-credits">
+          <strong><i class="fa-solid fa-chalkboard-user"></i> DEVELOPED BY: DR.K.SATHYA, ASP/AIML</strong>
+          <span>&middot;</span>
+          <span><i class="fa-solid fa-code"></i> COURSE CODE: 24ADC31-JAVA PROGRAMMING</span>
+        </span>
+        <a href="index.html">Course home <i class="fa-solid fa-arrow-up"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
