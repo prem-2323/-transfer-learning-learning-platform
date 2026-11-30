@@ -1,7 +1,7 @@
 # Transfer Lab — Interactive Visual Deep Learning Platform for Students
 
 **DEVELOPED BY:** DR.K.SATHYA, ASP/AIML  
-**COURSE CODE:** 24ADC31-JAVA PROGRAMMING
+**COURSE CODE:** 22ALT61 - TRANSFER LEARNING
 
 A responsive, interactive educational web platform designed for students to master **Transfer Learning** in deep learning and computer vision.
 

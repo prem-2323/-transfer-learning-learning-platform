@@ -1040,7 +1040,7 @@ function setupHelpAndModal() {
       fragment.append(modalShell("ABOUT TRANSFER LAB", "Interactive Visual AI for Students", "Transfer Lab is an interactive educational platform designed to make deep learning intuitive."));
       const copy = document.createElement("p");
       copy.className = "help-copy";
-      copy.innerHTML = "<strong>DEVELOPED BY:</strong> DR.K.SATHYA, ASP/AIML &middot; <strong>COURSE CODE:</strong> 24ADC31-JAVA PROGRAMMING.<br>Progress is tracked seamlessly across all pages in your browser. Feel free to explore layers, reorder the ML pipeline, and retry the quiz.";
+      copy.innerHTML = "<strong>DEVELOPED BY:</strong> DR.K.SATHYA, ASP/AIML &middot; <strong>COURSE CODE:</strong> 22ALT61 - TRANSFER LEARNING.<br>Progress is tracked seamlessly across all pages in your browser. Feel free to explore layers, reorder the ML pipeline, and retry the quiz.";
       const points = document.createElement("div");
       points.className = "help-points";
       [
